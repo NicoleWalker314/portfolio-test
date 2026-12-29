@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Nicole Walker — Curious by nature. Human-centered by choice.</title>
+<meta name="description" content="Nicole Walker: curious by nature, human-centered by choice, driven to make things better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME: change colors here ===== */
+:root{
+  --bg:#fbf8f4; --bg-2:#f4efe8; --card:#fff; --line:#e9e2d8;
+  --text:#1f2333; --text-2:#565d6f; --muted:#6f7483;
+  --violet:#6a5ad6; --violet-dark:#4f40b8; --coral:#b84a33; --salem:#1c1b22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
+p{margin:0}
+a{color:var(--violet)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:14px;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px -14px rgba(106,90,214,.7);color:#fff}
+.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--text)}
+.btn-lg{font-size:18px;padding:18px 30px}
+[id]{scroll-margin-top:80px}
+
+/* nav */
+
+/* hero */
+.hero{padding-top:88px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(40px,5.5vw,58px);line-height:1.08}
+.hero .sub{font-size:20px;line-height:1.6;color:var(--text-2)}
+.word{display:inline-block;color:var(--violet);font-weight:600;animation:wordIn .5s ease both}
+@keyframes wordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+
+/* Salem */
+.salem{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.salem-stage{position:relative;width:240px;height:160px}
+.salem button{all:unset;cursor:pointer;display:block;width:240px;height:160px;border-radius:12px}
+.salem button:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+.salem .caption{margin-top:12px;font-size:15px;color:var(--text-2);text-align:center;max-width:300px}
+.heart{position:absolute;top:20px;color:#e2694f;pointer-events:none;animation:float 1.4s ease-out both}
+@keyframes float{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.salem button:hover .salem-art{transform:translateY(-6px) rotate(-3deg)}
+.salem-art{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.eyes-closed{display:none}
+.happy .eyes-open{display:none}.happy .eyes-closed{display:inline}
+
+/* sections */
+.band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section{padding-top:84px;padding-bottom:84px}
+.section h2{font-size:clamp(30px,4.2vw,44px);line-height:1.15}
+.about{display:flex;flex-wrap:wrap;gap:48px}
+.about-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.about-text p:not(.kicker){font-size:18px;line-height:1.7;color:var(--text-2)}
+.short{flex:1 1 300px;min-width:0;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.short .label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.short .btn{text-align:center;padding:14px 22px;font-size:16px;border-radius:12px}
+.head{display:flex;flex-direction:column;gap:12px;max-width:720px;margin-bottom:32px}
+.head .hint{font-size:16px;color:var(--text-2)}
+
+/* ability flip cards */
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{all:unset;cursor:pointer;box-sizing:border-box;flex:1 1 240px;min-height:260px;border-radius:20px;padding:28px;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(60,45,30,.35)}
+.card:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.card .num{font-size:13px;font-weight:600;letter-spacing:.1em}
+.card .title{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.2;color:var(--text)}
+.card .line{font-size:15px;line-height:1.55;color:var(--text-2)}
+.card .stat{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;line-height:1}
+.card .proof{font-size:15px;line-height:1.55;color:var(--text)}
+.card .cue{margin-top:auto;font-size:14px;font-weight:600}
+.card .back{display:none}
+.card.flipped .front{display:none}.card.flipped .back{display:contents}
+.card .front{display:contents}
+.card .back,.card .front{animation:wordIn .35s ease both}
+
+/* strengths */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.chip{all:unset;cursor:pointer;padding:14px 20px;border-radius:999px;font-size:16px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.chip:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wired{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.picked{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.picked li{display:grid;grid-template-columns:150px 1fr;column-gap:12px;align-items:baseline;font-size:17px;line-height:1.5;animation:wordIn .35s ease both}
+@media(max-width:560px){.picked li{grid-template-columns:1fr}}
+.picked b{font-weight:600}
+.picked .tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wired > div{border-radius:18px;padding:24px 28px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wired .small{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+/* contact */
+.contact{padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.contact h2{font-size:clamp(32px,4vw,44px);line-height:1.15}
+.contact p{max-width:560px;font-size:18px;line-height:1.6;color:var(--text-2)}
+.contact .email{font-size:15px;color:var(--muted)}
+
+
+/* =====================================================================
+   SHARED SITE STYLES: identical on home.html and index.html
+   (top bar, buttons, section labels, footer). Edit both files together.
+   ===================================================================== */
+.site-nav{position:sticky;top:0;z-index:40;background:rgba(251,248,244,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #e9e2d8}
+.sn-wrap{max-width:1160px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sn-brand{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px;color:#1f2333;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sn-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(110deg,#6a5ad6,#e2694f)}
+.sn-links{display:flex;gap:26px;margin-left:auto;margin-right:8px}
+.sn-links a{position:relative;font-size:15px;font-weight:500;color:#565d6f;text-decoration:none;padding:6px 0}
+.sn-links a:hover{color:#1f2333}
+.sn-links a[aria-current="page"]{color:#1f2333}
+.sn-links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(110deg,#6a5ad6,#e2694f)}
+.sn-cta{font-size:15px;font-weight:600;color:#fff;background:#6a5ad6;text-decoration:none;padding:11px 20px;border-radius:999px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.sn-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(106,90,214,.7);color:#fff}
+@media(max-width:560px){.sn-brand{font-size:17px}.sn-links{gap:16px;margin-right:0}.sn-links a{font-size:14px}.sn-cta{padding:9px 14px;font-size:14px}}
+.sn-mono{display:none}
+@media(max-width:420px){.sn-brand .sn-name{display:none}.sn-mono{display:inline;font-family:Fraunces,Georgia,serif;font-size:20px}}
+.k-label{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b84a33}
+.site-foot{text-align:center;font-size:13px;color:#6f7483;padding:28px 24px;border-top:1px solid #e9e2d8}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 60% 40% at 85% 0%,rgba(106,90,214,.08),transparent 70%),
+             radial-gradient(ellipse 50% 35% at 0% 30%,rgba(226,105,79,.06),transparent 70%)}
+.grad{background:linear-gradient(110deg,#6a5ad6,#e2694f);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* respect visitors who turn motion off */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site"><div class="sn-wrap">
+  <a class="sn-brand" href="home.html"><span class="sn-dot"></span><span class="sn-name">Nicole Walker</span><span class="sn-mono" aria-hidden="true">NW</span></a>
+  <div class="sn-links"><a href="home.html" aria-current="page">Home</a><a href="index.html">My work</a></div>
+  <a class="sn-cta" href="index.html">See my work →</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div class="hero-text">
+    <p class="kicker">Hi, I'm Nicole</p>
+    <h1>Curious by nature. Human-centered by choice. Driven to make things <span class="grad">better.</span></h1>
+    <p class="sub">I discover what people need, explore what's possible and work with talented people to create <span class="word" id="word">experiences people remember.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="index.html">See my work →</a>
+      <a class="btn btn-ghost btn-lg" href="#contact">Say hello</a>
+    </div>
+  </div>
+
+  <div class="salem">
+    <div class="salem-stage" id="stage">
+      <button id="salem" aria-label="Pet Salem the cat">
+        <svg class="salem-art" width="240" height="160" viewBox="0 0 120 80" aria-hidden="true">
+          <path d="M20 42 L17 3 L49 25 Z" fill="#1c1b22"/><path d="M71 25 L103 3 L100 42 Z" fill="#1c1b22"/>
+          <path d="M25 33 L23 14 L40 26 Z" fill="#f2b8c6"/><path d="M80 26 L97 14 L95 33 Z" fill="#f2b8c6"/>
+          <path d="M8 66 Q8 21 60 21 Q112 21 112 66 Z" fill="#1c1b22"/>
+          <g class="eyes-open"><g class="blink">
+            <ellipse cx="42" cy="45" rx="7.5" ry="8.5" fill="#f4d35e"/><ellipse cx="78" cy="45" rx="7.5" ry="8.5" fill="#f4d35e"/>
+            <g class="pupils"><ellipse cx="42" cy="45" rx="2.2" ry="6.5" fill="#1f2333"/><ellipse cx="78" cy="45" rx="2.2" ry="6.5" fill="#1f2333"/></g>
+          </g></g>
+          <g class="eyes-closed">
+            <path d="M35 46 Q42 52 49 46" fill="none" stroke="#f4d35e" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M71 46 Q78 52 85 46" fill="none" stroke="#f4d35e" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <path d="M56.5 55 L63.5 55 L60 59.5 Z" fill="#f2b8c6"/>
+          <ellipse cx="30" cy="67" rx="13" ry="7.5" fill="#1c1b22"/><ellipse cx="90" cy="67" rx="13" ry="7.5" fill="#1c1b22"/>
+          <rect x="0" y="72" width="120" height="6" rx="3" fill="#e9e2d8"/>
+        </svg>
+      </button>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">Meet Salem, my administrative assistant. Go ahead, give him a pet.</p>
+  </div>
+</header>
+
+<section id="about" class="band">
+  <div class="wrap section about">
+    <div class="about-text">
+      <p class="kicker">About me</p>
+      <h2>The hardest part of a big idea is rarely the idea.</h2>
+      <p>It's understanding what people really need, finding the right people, and getting it into the world. That's where I come in. For more than a decade, across sales, marketing, live events, and enterprise technology, I've been the person who digs in, connects the dots, and turns curiosity into something real.</p>
+      <p>Next, I want to bring that to work that makes life a little more interesting, meaningful and joyful.</p>
+    </div>
+    <div class="short">
+      <p class="label">Want the short version?</p>
+      <p style="font-size:16px;line-height:1.6">Case studies, numbers and the stories behind them are all in my portfolio.</p>
+      <a class="btn btn-primary" href="index.html">See my work →</a>
+    </div>
+  </div>
+</section>
+
+<section id="abilities" class="wrap section">
+  <div class="head">
+    <p class="kicker">What I do</p>
+    <h2>Four things I bring to every project.</h2>
+    <p class="hint">Tap a card to see the proof.</p>
+  </div>
+  <div class="cards">
+    <button class="card" aria-pressed="false" style="background:#efedfb">
+      <span class="front"><span class="num" style="color:#4f40b8">01</span><span class="title">I uncover possibilities.</span><span class="line">Research, discovery and the questions nobody has asked yet.</span><span class="cue" style="color:#4f40b8">See the proof ↻</span></span>
+      <span class="back"><span class="stat" style="color:#4f40b8">200 → 2,000</span><span class="proof">Piloted a new learning platform with 200 sellers and used their feedback to shape it before scaling to 2,000.</span><span class="cue" style="color:#4f40b8">Tap to flip back ↻</span></span>
+    </button>
+    <button class="card" aria-pressed="false" style="background:#e7efe9">
+      <span class="front"><span class="num" style="color:#2f5643">02</span><span class="title">I connect and inspire people.</span><span class="line">Facilitation, collaboration and experiences people share.</span><span class="cue" style="color:#2f5643">See the proof ↻</span></span>
+      <span class="back"><span class="stat" style="color:#2f5643">$6M</span><span class="proof">Annual sales summits that kicked off the year for 2,000+ team members, three years running.</span><span class="cue" style="color:#2f5643">Tap to flip back ↻</span></span>
+    </button>
+    <button class="card" aria-pressed="false" style="background:#fbeae4">
+      <span class="front"><span class="num" style="color:#9a3c28">03</span><span class="title">I turn curiosity into insight.</span><span class="line">Pattern recognition, judgment and problem-solving.</span><span class="cue" style="color:#9a3c28">See the proof ↻</span></span>
+      <span class="back"><span class="stat" style="color:#9a3c28">No-go → Live</span><span class="proof">Called a no-go when an enterprise launch wasn't ready, then led the recovery to go-live.</span><span class="cue" style="color:#9a3c28">Tap to flip back ↻</span></span>
+    </button>
+    <button class="card" aria-pressed="false" style="background:#f4ece2">
+      <span class="front"><span class="num" style="color:#6e4520">04</span><span class="title">I help ideas become meaningful experiences.</span><span class="line">Building what doesn't exist yet, and making it stick.</span><span class="cue" style="color:#6e4520">See the proof ↻</span></span>
+      <span class="back"><span class="stat" style="color:#6e4520">92%</span><span class="proof">Adoption within 90 days of an AI-powered learning platform I led from vendor selection to rollout.</span><span class="cue" style="color:#6e4520">Tap to flip back ↻</span></span>
+    </button>
+  </div>
+</section>
+
+<section class="band-white">
+  <div class="wrap section">
+    <div class="head">
+      <p class="kicker">How I'm wired</p>
+      <h2>Four of my top five strengths are about people.</h2>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="wired">
+      <div style="flex:999 1 420px;background:var(--bg-2)">
+        <span class="small" style="color:var(--muted)">My CliftonStrengths <span style="text-transform:none;letter-spacing:0;font-weight:500">· tap each one to add it</span></span>
+        <ul class="picked" id="picked" aria-live="polite"></ul>
+      </div>
+      <div style="flex:1 1 260px;background:#efedfb">
+        <span class="small" style="color:var(--violet-dark)">Big Five profile</span>
+        <span style="font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600">The Mentor</span>
+        <span style="font-size:15px;line-height:1.55;color:#45405e">Collaborative and adaptable: the person others naturally organize around.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <p class="kicker">Let's talk</p>
+  <h2>Got something interesting to <span class="grad">build?</span></h2>
+  <p>See what I've helped bring to life, or reach out. I'd love to hear what you're working on.</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn btn-primary btn-lg" href="index.html">See my work →</a>
+    <a class="btn btn-ghost btn-lg" href="https://www.linkedin.com/in/nicolewalker314/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <p class="email">nicolewalker2005@gmail.com</p>
+</section>
+<footer class="site-foot">© 2026 Nicole Walker · Salem, administrative assistant</footer>
+
+<script>
+/* ===== Rotating phrase in the hero ===== */
+const words = ['experiences people remember.', 'launches that land.', 'tools people actually use.', 'moments that bring people together.'];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w = 0;
+if (!reduce) setInterval(() => {
+  w = (w + 1) % words.length;
+  const old = document.getElementById('word');
+  const el = old.cloneNode(); el.textContent = words[w]; old.replaceWith(el); // restarts the fade-in
+}, 2400);
+
+/* ===== Flip cards ===== */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const on = card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', on);
+  });
+});
+
+/* ===== Strength chips ===== */
+const strengths = [
+  { name: 'Woo', plain: 'I win people over', text: "I love meeting new people and making them feel like they've found a friend." },
+  { name: 'Achiever', plain: 'I get things done', text: 'Every day starts at zero, and I want to end it having moved something meaningful forward.' },
+  { name: 'Communication', plain: 'I explain things clearly', text: 'I put ideas into words people remember, in a meeting, on a stage or in a one-pager.' },
+  { name: 'Includer', plain: "I make sure everyone's in", text: "I notice who's on the outside of the conversation and bring them in." },
+  { name: 'Positivity', plain: 'I bring the energy', text: 'My enthusiasm is contagious, especially when a project gets hard.' },
+];
+const chips = document.getElementById('chips');
+const picked = document.getElementById('picked');
+const on = new Set([0]);               // Woo shows to start; every tap adds a line that stays
+function render() {
+  chips.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', on.has(j)));
+  picked.innerHTML = '';
+  strengths.forEach((s, i) => {
+    if (!on.has(i)) return;
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="tag"></span>';
+    li.firstChild.textContent = s.name;
+    li.appendChild(document.createTextNode(s.text));
+    picked.appendChild(li);
+  });
+}
+strengths.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = s.plain;
+  b.addEventListener('click', () => { on.has(i) ? on.delete(i) : on.add(i); render(); });
+  chips.appendChild(b);
+});
+render();
+
+/* ===== Salem, administrative assistant ===== */
+addEventListener('pointermove', e => document.querySelectorAll('.salem-art .pupils').forEach(pg => {
+  const r = pg.ownerSVGElement.getBoundingClientRect(); if (!r.width) return;
+  const ex = r.left + r.width / 2, ey = r.top + r.height * .55, a = Math.atan2(e.clientY - ey, e.clientX - ex),
+    k = Math.min(1, Math.hypot(e.clientX - ex, e.clientY - ey) / 300);
+  pg.setAttribute('transform', `translate(${(Math.cos(a) * 3.2 * k).toFixed(2)} ${(Math.sin(a) * 2.6 * k).toFixed(2)})`);
+}), { passive: true });
+let pets = 0, sleepy;
+const salem = document.getElementById('salem'), stage = document.getElementById('stage'), caption = document.getElementById('caption');
+salem.addEventListener('click', () => {
+  pets++;
+  caption.textContent = pets === 1 ? 'Purrr. Salem approves this meeting.'
+    : `Purrr. Salem has been petted ${pets} times today. He'd like that on his performance review.`;
+  salem.classList.add('happy');
+  const h = document.createElement('span');
+  h.className = 'heart'; h.textContent = '♥'; h.setAttribute('aria-hidden', 'true');
+  h.style.left = (70 + Math.random() * 100) + 'px';
+  h.style.fontSize = (18 + Math.random() * 10) + 'px';
+  stage.appendChild(h);
+  setTimeout(() => h.remove(), 1400);
+  clearTimeout(sleepy);
+  sleepy = setTimeout(() => salem.classList.remove('happy'), 1400);
+});
+</script>
+</body>
+</html>
